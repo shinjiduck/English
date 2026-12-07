@@ -1,0 +1,25 @@
+{
+  "name": "vocalearn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extension Chrome học ngoại ngữ qua video YouTube và trang web",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\"",
+    "test:watch": "node --test --watch \"tests/**/*.test.js\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "check": "npm run lint && npm test",
+    "web": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.10",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
+  }
+}

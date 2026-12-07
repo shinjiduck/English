@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cài đặt VocaLearn</title>
+    <link rel="stylesheet" href="../common.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Cài đặt</h1>
+
+      <section class="card">
+        <h2>API key</h2>
+        <p class="muted">Key chỉ lưu trong máy này và chỉ gửi tới nhà cung cấp bạn chọn.</p>
+        <label for="provider">Nhà cung cấp AI</label>
+        <select id="provider">
+          <option value="anthropic">Claude (Anthropic)</option>
+          <option value="gemini">Gemini (Google)</option>
+          <option value="openai">OpenAI / ChatGPT</option>
+        </select>
+        <p>Key hiện tại: <strong id="keyMasked">chưa có</strong></p>
+        <label for="apiKey">Nhập key mới</label>
+        <input id="apiKey" type="password" autocomplete="off" placeholder="API key" />
+        <div class="row" style="margin-top: 10px">
+          <button class="primary" id="saveKey">Lưu key</button>
+          <button id="testKey">Kiểm tra</button>
+          <button class="danger" id="clearKey">Xóa key</button>
+          <span id="keyStatus"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>AI và giọng đọc</h2>
+        <label for="model">Model AI</label>
+        <select id="model"></select>
+        <label for="lang">Ngôn ngữ đang học</label>
+        <select id="lang"></select>
+        <label for="voice">Giọng đọc</label>
+        <select id="voice"></select>
+        <label for="rate">Tốc độ đọc: <span id="rateVal"></span></label>
+        <input id="rate" type="range" min="0.5" max="1.5" step="0.1" />
+        <div class="row" style="margin-top: 10px"><button id="testVoice">Nghe thử</button></div>
+      </section>
+
+      <section class="card">
+        <h2>Chi phí AI</h2>
+        <div id="usage" class="muted">Chưa có dữ liệu.</div>
+      </section>
+
+      <section class="card">
+        <h2>Học flashcard</h2>
+        <label for="newPerDay">Số thẻ mới mỗi ngày</label>
+        <input id="newPerDay" type="number" min="0" max="200" step="1" />
+        <p class="muted">Thẻ đến hạn ôn luôn được học trước, sau đó mới đến thẻ mới. Xem docs/STUDY_MODE.md.</p>
+      </section>
+
+      <section class="card">
+        <h2>Đồng bộ đám mây (Supabase)</h2>
+        <p class="muted">
+          Sao lưu Sổ từ và tiến độ học lên Supabase, tự đồng bộ với website VocaLearn. Tạo project và bảng theo hướng
+          dẫn trong supabase/README.md.
+        </p>
+        <label for="sbUrl">Supabase URL</label>
+        <input id="sbUrl" type="url" placeholder="https://xxxx.supabase.co" />
+        <label for="sbKey">Anon key (public)</label>
+        <input id="sbKey" type="password" autocomplete="off" placeholder="eyJ..." />
+        <label for="webUrl">Địa chỉ website VocaLearn (không bắt buộc)</label>
+        <input id="webUrl" type="url" placeholder="https://vocalearn.vercel.app/web/" />
+        <div class="row" style="margin-top: 10px">
+          <button id="sbSave">Lưu cấu hình</button>
+          <span id="sbConfigStatus"></span>
+        </div>
+
+        <div id="sbLoggedOut">
+          <label for="sbEmail">Email</label>
+          <input id="sbEmail" type="email" autocomplete="username" />
+          <label for="sbPassword">Mật khẩu</label>
+          <input id="sbPassword" type="password" autocomplete="current-password" />
+          <div class="row" style="margin-top: 10px">
+            <button class="primary" id="sbSignIn">Đăng nhập và đồng bộ</button>
+            <a id="sbSignUpLink" class="muted" target="_blank" hidden>Chưa có tài khoản? Đăng ký trên website</a>
+          </div>
+        </div>
+        <div id="sbLoggedIn" hidden>
+          <p>Đã đăng nhập: <strong id="sbEmailShown"></strong></p>
+          <div class="row">
+            <button class="primary" id="sbSyncNow">Đồng bộ ngay</button>
+            <button id="sbSignOut">Đăng xuất</button>
+            <a id="sbWebLink" target="_blank" hidden>Mở website</a>
+          </div>
+        </div>
+        <p id="sbStatus" class="muted"></p>
+      </section>
+
+      <section class="card">
+        <h2>Sao lưu dữ liệu</h2>
+        <p class="muted">File JSON chứa toàn bộ sổ từ (không chứa API key).</p>
+        <div class="row">
+          <button id="export">Xuất JSON</button>
+          <label class="row" style="margin: 0"><button id="importBtn" type="button">Nhập JSON</button></label>
+          <input id="importFile" type="file" accept="application/json" hidden />
+          <span id="backupStatus"></span>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

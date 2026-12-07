@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>VocaLearn</title>
+    <link rel="stylesheet" href="../common.css" />
+    <style>
+      body {
+        width: 260px;
+      }
+      main {
+        padding: 14px;
+      }
+      .stack {
+        display: grid;
+        gap: 8px;
+      }
+      label.switch {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 8px;
+      }
+      label.switch input {
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>VocaLearn</h1>
+      <label class="switch">Khung lời thoại trên YouTube <input type="checkbox" id="enabled" /></label>
+      <p class="muted" id="usage"></p>
+      <p class="muted" id="syncStatus"></p>
+      <div class="stack">
+        <button class="primary" id="review">Học flashcard</button>
+        <button id="notebook">Mở Sổ từ</button>
+        <button id="options">Cài đặt</button>
+      </div>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

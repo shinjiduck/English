@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Thử giao diện flashcard</title>
+    <link rel="stylesheet" href="../../src/pages/common.css" />
+    <link rel="stylesheet" href="../../src/shared/flashcard.css" />
+  </head>
+  <body>
+    <!-- Trang thử giao diện flashcard với dữ liệu mẫu: `npm run web` rồi mở http://localhost:5173/tests/ui/flashcard.html
+         Thêm ?auto vào URL để tự bấm thử một phiên và in kết quả vào #result (dùng cho kiểm tra tự động). -->
+    <main>
+      <div id="study"></div>
+      <pre id="result"></pre>
+    </main>
+    <script type="module">
+      import { mountStudy } from '../../src/shared/flashcard-ui.js';
+
+      const now = Date.now();
+      const notes = [
+        {
+          id: 'n1',
+          type: 'phrase',
+          text: "I'm down",
+          study: true,
+          studyAddedAt: 1,
+          context: "Wanna grab pizza tonight? I'm down.",
+          meaningContext: 'Mình tham gia / đồng ý',
+          ipa: '/aɪm daʊn/',
+          pronVi: 'AI-m ĐAO',
+          examples: [{ en: "Movie later? I'm down.", vi: 'Xem phim không? Đi luôn.' }],
+          videoId: 'abc',
+          timeSec: 42,
+        },
+        {
+          id: 'n2',
+          type: 'word',
+          text: 'figure out',
+          study: true,
+          studyAddedAt: 2,
+          context: 'I need to figure out the bug.',
+          meaningContext: 'tìm ra, hiểu ra',
+        },
+        { id: 'n3', type: 'word', text: 'ignored', study: false },
+        {
+          id: 'n4',
+          type: 'sentence',
+          text: 'It is what it is.',
+          study: true,
+          srs: { repetitions: 2, interval: 6, easeFactor: 2.5, dueAt: now - 1000, status: 'learning' },
+          contextVi: 'Chuyện đã vậy rồi.',
+        },
+      ];
+
+      const ratings = [];
+      const container = document.getElementById('study');
+      mountStudy(container, {
+        notes,
+        newPerDay: 20,
+        videoUrl: (n) => (n.videoId ? `https://www.youtube.com/watch?v=${n.videoId}&t=${n.timeSec - 2}s` : null),
+        onRate: async (note, rating) => {
+          ratings.push(`${note.id}:${rating}`);
+          return note;
+        },
+      });
+
+      if (location.search.includes('auto')) {
+        const out = [];
+        const press = (key) => document.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true }));
+        const text = () => container.textContent.replace(/\s+/g, ' ').trim();
+        const tick = () => new Promise((r) => setTimeout(r, 30));
+        out.push('START: ' + text());
+        press(' ');
+        await tick();
+        out.push('CARD1 FRONT: ' + text());
+        press(' ');
+        await tick();
+        out.push('CARD1 BACK: ' + text());
+        press('3');
+        await tick(); // Nhớ
+        press(' ');
+        await tick();
+        press('1');
+        await tick(); // Quên -> quay lại cuối phiên
+        press(' ');
+        await tick();
+        press('4');
+        await tick(); // Dễ
+        out.push('REQUEUED: ' + text());
+        press(' ');
+        await tick();
+        press('3');
+        await tick();
+        out.push('DONE: ' + text());
+        out.push('RATINGS: ' + ratings.join(', '));
+        document.getElementById('result').textContent = out.join('\n');
+      }
+    </script>
+  </body>
+</html>

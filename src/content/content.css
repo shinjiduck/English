@@ -1,0 +1,6 @@
+/* Chỉ định vị khung chứa. Giao diện bên trong nằm trong Shadow DOM (youtube/panel.css)
+   để CSS của YouTube và của extension không ảnh hưởng nhau. */
+#vocalearn-host {
+  display: block;
+  margin-bottom: 12px;
+}

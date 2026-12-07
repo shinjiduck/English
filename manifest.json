@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "VocaLearn",
+  "short_name": "VocaLearn",
+  "version": "0.1.0",
+  "description": "Note từ, cụm và câu ngay khi xem YouTube, được AI giải thích theo ngữ cảnh bằng tiếng Việt.",
+  "minimum_chrome_version": "116",
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+
+  "permissions": ["storage", "unlimitedStorage", "alarms"],
+
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://api.mymemory.translated.net/*",
+    "https://*.supabase.co/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/content/page-bridge.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/content/loader.js"],
+      "css": ["src/content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["src/content/*", "src/shared/*", "src/lang/*"],
+      "matches": ["https://www.youtube.com/*"]
+    }
+  ],
+
+  "action": {
+    "default_title": "VocaLearn",
+    "default_popup": "src/pages/popup/index.html"
+  },
+
+  "options_page": "src/pages/options/index.html",
+
+  "commands": {
+    "open-notebook": {
+      "suggested_key": { "default": "Alt+Shift+V" },
+      "description": "Mở Sổ từ"
+    },
+    "open-review": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "Mở trang Học flashcard"
+    }
+  }
+}

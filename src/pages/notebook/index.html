@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sổ từ VocaLearn</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="notebook.css" />
+  </head>
+  <body>
+    <main>
+      <div class="row top">
+        <h1>Sổ từ</h1>
+        <div class="row">
+          <a href="../review/index.html" id="studyLink" class="study-link">Học flashcard</a>
+          <a href="../options/index.html" class="muted">Cài đặt</a>
+        </div>
+      </div>
+
+      <div class="row filters">
+        <input id="q" type="search" placeholder="Tìm theo từ hoặc nghĩa…" />
+        <select id="type">
+          <option value="">Tất cả loại</option>
+          <option value="word">Từ</option>
+          <option value="phrase">Cụm</option>
+          <option value="sentence">Câu</option>
+        </select>
+        <select id="studyFilter">
+          <option value="">Tất cả note</option>
+          <option value="in">Đang học</option>
+          <option value="out">Chưa học</option>
+          <option value="known">Đã thuộc</option>
+        </select>
+        <select id="lang">
+          <option value="">Mọi ngôn ngữ</option>
+        </select>
+      </div>
+
+      <div id="view"></div>
+    </main>
+    <script type="module" src="notebook.js"></script>
+  </body>
+</html>

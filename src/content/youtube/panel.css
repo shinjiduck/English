@@ -1,0 +1,216 @@
+/* Giao diện trong Shadow DOM. Màu theo giao diện sáng/tối của YouTube (PRD – Giao diện sáng/tối):
+   YouTube gắn thuộc tính `dark` lên <html>, main.js chép sang :host([dark]). */
+:host {
+  --bg: #ffffff;
+  --fg: #0f0f0f;
+  --muted: #606060;
+  --line: #e5e5e5;
+  --active: #fff4c2;
+  --accent: #065fd4;
+  --word: #1a7f37;
+  --phrase: #8250df;
+  --sentence: #bc4c00;
+  --warn-bg: #fff8e1;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--fg);
+}
+:host([dark]) {
+  --bg: #0f0f0f;
+  --fg: #f1f1f1;
+  --muted: #aaaaaa;
+  --line: #303030;
+  --active: #3a3417;
+  --accent: #3ea6ff;
+  --warn-bg: #3a2e10;
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.body {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.collapsed .body {
+  display: none;
+}
+.status {
+  padding: 12px;
+  color: var(--muted);
+}
+.list {
+  min-height: 120px;
+  max-height: 48vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 0;
+}
+
+.cue {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  line-height: 1.5;
+  align-items: baseline;
+}
+.cue.active {
+  background: var(--active);
+}
+.time {
+  color: var(--accent);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+.sent {
+  flex: none;
+  min-width: 42px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--sentence);
+  cursor: pointer;
+}
+.sent.saved {
+  color: #fff;
+  background: var(--sentence);
+  border-color: var(--sentence);
+}
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.w:hover {
+  background: var(--line);
+}
+.w.saved {
+  text-decoration: underline 2px var(--word);
+  text-underline-offset: 3px;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+.icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.card {
+  position: relative;
+  left: auto;
+  right: auto;
+  z-index: 10;
+  flex: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  padding: 12px;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+.card-head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card-text {
+  flex: 1;
+  font-size: 16px;
+}
+.tag {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.tag-word {
+  background: var(--word);
+}
+.tag-phrase {
+  background: var(--phrase);
+}
+.tag-sentence {
+  background: var(--sentence);
+}
+.meaning {
+  font-size: 15px;
+  font-weight: 500;
+}
+.muted,
+.forms {
+  color: var(--muted);
+}
+.pron {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.pron-vi {
+  font-weight: 500;
+}
+.warn {
+  background: var(--warn-bg);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+.ex {
+  padding-left: 18px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.actions button {
+  padding: 6px 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: none;
+  cursor: pointer;
+}
+.actions .primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.skeleton div {
+  height: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  background: var(--line);
+  animation: pulse 1s infinite alternate;
+}
+.skeleton div:nth-child(2) {
+  width: 70%;
+}
+.skeleton div:nth-child(3) {
+  width: 50%;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}

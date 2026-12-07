@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Học flashcard – VocaLearn</title>
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="../../shared/flashcard.css" />
+  </head>
+  <body>
+    <main>
+      <div class="row" style="justify-content: space-between">
+        <h1>Học flashcard</h1>
+        <div class="row">
+          <a href="../notebook/index.html" class="muted">Sổ từ</a>
+          <span id="sync" class="muted"></span>
+        </div>
+      </div>
+      <div id="study"><p class="muted">Đang tải…</p></div>
+      <p class="muted" style="margin-top: 16px; text-align: center">
+        Phím tắt: Space lật thẻ · 1 Quên · 2 Khó · 3 Nhớ · 4 Dễ
+      </p>
+    </main>
+    <script type="module" src="review.js"></script>
+  </body>
+</html>

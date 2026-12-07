@@ -1,0 +1,111 @@
+.error {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #f3b4ae;
+  padding: 12px;
+  border-radius: 8px;
+}
+.filters {
+  margin-bottom: 16px;
+}
+.filters input {
+  flex: 1 1 240px;
+}
+.filters select {
+  width: auto;
+}
+
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.lesson {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+.lesson img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.lesson div {
+  padding: 8px 10px;
+}
+.lesson strong {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.note-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.note-head strong {
+  font-size: 16px;
+}
+.tag {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  color: #fff;
+}
+.tag-word {
+  background: #1a7f37;
+}
+.tag-phrase {
+  background: #8250df;
+}
+.tag-sentence {
+  background: #bc4c00;
+}
+.tag-free {
+  background: #888;
+}
+.note .ctx {
+  color: var(--muted);
+  font-style: italic;
+}
+.note .actions {
+  margin-top: 8px;
+}
+.note textarea {
+  min-height: 60px;
+}
+a.time {
+  color: var(--accent);
+}
+
+/* Danh sách học (FR-26) */
+.study-link {
+  font-weight: 600;
+  color: var(--accent);
+}
+.study-badge {
+  font-size: 12px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+.study-badge.known {
+  border-color: #1a7f37;
+  color: #1a7f37;
+}
